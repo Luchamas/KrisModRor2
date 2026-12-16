@@ -51,6 +51,7 @@ namespace KrisMod
             KrisSkills.RegisterEntityStates();
             KrisBody.Init();
             KrisDiagnostics.Init();
+            ContentCheck.Init();
             Components.KrisMenuSounds.Spawn();
             // After KrisAssets, for the icon.
             RiskOfOptionsCompat.TryRegister();
