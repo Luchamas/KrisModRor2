@@ -44,6 +44,8 @@ namespace KrisMod.Modules
         internal const string ActSelect = "Special/Select";
         internal const string ActItem = "Special/Item";
         internal const string ActDeny = "Special/Deny";
+        /// <summary>The ACT menu's heart moving to another option. Silent until a clip is put in the folder.</summary>
+        internal const string ActMove = "Special/Move";
         internal const string ActBasic = "Special/Basic";
         internal const string XSlash = "Special/XSlash";
         internal const string Pirouette = "Special/Pirouette";

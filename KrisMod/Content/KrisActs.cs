@@ -44,7 +44,7 @@ namespace KrisMod.Content
     /// </summary>
     internal static class KrisActs
     {
-        /// <summary>How many ACTs the menu offers at once - one per number key 1-4.</summary>
+        /// <summary>How many ACTs the menu offers at once - the two-by-two grid the heart moves round.</summary>
         internal const int MenuSize = 4;
 
         internal static readonly List<KrisAct> Pool = new List<KrisAct>
