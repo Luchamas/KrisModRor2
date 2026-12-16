@@ -139,8 +139,14 @@ namespace KrisMod.Components
             if (hint != null && Time.unscaledTime >= nextHintRefresh)
             {
                 nextHintRefresh = Time.unscaledTime + HintRefreshInterval;
-                string text = HintText();
-                if (hint.text != text) hint.text = text;
+                // A player setting, re-read so turning it off with the menu open hides it at once.
+                bool show = KrisSettings.ShowActHint;
+                if (hint.gameObject.activeSelf != show) hint.gameObject.SetActive(show);
+                if (show)
+                {
+                    string text = HintText();
+                    if (hint.text != text) hint.text = text;
+                }
             }
 
             for (int i = 0; i < options.Length; i++)
@@ -206,6 +212,7 @@ namespace KrisMod.Components
                  TextAlignmentOptions.Left);
             hint = Text("Hint", HintText(), new Vector2(0.3f, 0.8f), new Vector2(1f, 1f), 16f, TooExpensive,
                         TextAlignmentOptions.Right);
+            hint.gameObject.SetActive(KrisSettings.ShowActHint);
             nextHintRefresh = Time.unscaledTime + HintRefreshInterval;
 
             names = new HGTextMeshProUGUI[options.Length];
