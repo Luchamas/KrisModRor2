@@ -46,6 +46,12 @@ A few things are yours to set, and only change your own game, never how Kris pla
 
 Change them in-game under **Settings > Mod Options** with [Risk Of Options](https://thunderstore.io/package/Rune580/Risk_Of_Options/) installed, or in r2modman's config editor.
 
+## Multiplayer
+
+Everyone in the lobby needs Kris at the same version, and **the same mod list**. Online, the game identifies characters, skills and items by number rather than by name, so a mod that only some players have shifts those numbers: the others get the wrong character instead of Kris, or the wrong skills, and the log fills with errors from enemies and shrines that have nothing to do with Kris.
+
+The easy way to match is to export your r2modman profile as a code and have everyone import it. To check, open `BepInEx/LogOutput.log` on each PC and find the line starting with `Multiplayer check:`. It must be identical for every player.
+
 Check out my other mod: the [Flowery Character Mod](https://thunderstore.io/c/riskofrain2/p/TeamLuchamas/FloweryMod/)!
 
 ## Credits

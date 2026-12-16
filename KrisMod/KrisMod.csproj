@@ -5,6 +5,7 @@
     <AssemblyName>KrisMod</AssemblyName>
     <RootNamespace>KrisMod</RootNamespace>
     <LangVersion>latest</LangVersion>
+    <!-- Same as KrisPlugin.Version and Build/manifest.json. -->
     <Version>1.1.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>portable</DebugType>
