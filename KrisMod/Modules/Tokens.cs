@@ -24,6 +24,9 @@ namespace KrisMod.Modules
         internal const string SecondaryName = Prefix + "SECONDARY_NAME";
         internal const string SecondaryDescription = Prefix + "SECONDARY_DESCRIPTION";
 
+        internal const string SecondaryOrangeName = Prefix + "SECONDARY_ORANGE_NAME";
+        internal const string SecondaryOrangeDescription = Prefix + "SECONDARY_ORANGE_DESCRIPTION";
+
         internal const string UtilityName = Prefix + "UTILITY_NAME";
         internal const string UtilityDescription = Prefix + "UTILITY_DESCRIPTION";
 
@@ -46,6 +49,7 @@ namespace KrisMod.Modules
                 Mathf.RoundToInt(KrisTuning.SoulTensionCost) + "% TP.\n\n" +
                 "< ! > ACT freezes you in place and opens a menu of four ACTs. Move the heart with your " +
                 "movement keys and press Special again to pick, or jump to back out.\n\n" +
+                "< ! > Take ORANGE SOUL instead of DEFEND to dash through enemies rather than block them. Hold it longer to dash further.\n\n" +
                 "< ! > Take YELLOW SOUL instead of ACT to shoot: tap to fire, hold to charge a piercing BIG SHOT.\n\n</style>");
             Add(BodyOutro, "..and so they left, their SOUL still their own.");
             Add(BodyFailure, "..and so they vanished, with no one left to control them.");
@@ -72,6 +76,15 @@ namespace KrisMod.Modules
                 Percent(KrisTuning.DefendDamageReduction) + " less damage</style>, and every hit you " +
                 "take grants <style=cIsUtility>" + Mathf.RoundToInt(KrisTuning.DefendTensionPerHit) +
                 "% TP</style>. You stand your ground: no moving, jumping or attacking.");
+
+            Add(SecondaryOrangeName, "ORANGE SOUL");
+            Add(SecondaryOrangeDescription,
+                "Your SOUL turns orange: you can no longer DEFEND. Costs <style=cIsUtility>" +
+                Mathf.RoundToInt(KrisTuning.OrangeChargeCost) + "% TP</style>. Hold to charge, release to " +
+                "<style=cIsUtility>dash forward</style> shield-first, from <style=cIsUtility>" +
+                Mathf.RoundToInt(KrisTuning.OrangeDashMinDistance) + "m</style> up to <style=cIsUtility>" +
+                Mathf.RoundToInt(KrisTuning.OrangeDashMaxDistance) + "m</style> the longer you charge, dealing " +
+                "<style=cIsDamage>" + Percent(KrisTuning.OrangeChargeDamage) + " damage</style> to every enemy in your path.");
 
             Add(UtilityName, "SOUL");
             Add(UtilityDescription,

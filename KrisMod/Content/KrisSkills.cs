@@ -21,6 +21,7 @@ namespace KrisMod.Content
         internal static SkillDef Soul;
         internal static SkillDef Act;
         internal static SkillDef YellowSoul;
+        internal static SkillDef OrangeSoul;
 
         internal static void RegisterEntityStates()
         {
@@ -35,6 +36,8 @@ namespace KrisMod.Content
             ContentAddition.AddEntityState<KrisSpawnState>(out added);
             ContentAddition.AddEntityState<YellowSoulCharge>(out added);
             ContentAddition.AddEntityState<YellowSoulFire>(out added);
+            ContentAddition.AddEntityState<OrangeSoulCharge>(out added);
+            ContentAddition.AddEntityState<OrangeSoulDash>(out added);
             KrisActs.RegisterStates();
         }
 
@@ -54,9 +57,11 @@ namespace KrisMod.Content
             Soul = BuildUtility();
             Act = BuildSpecial();
             YellowSoul = BuildYellowSoul();
+            OrangeSoul = BuildOrangeSoul();
 
             AssignFamily(skillLocator.primary, "KrisPrimaryFamily", Fight);
-            AssignFamily(skillLocator.secondary, "KrisSecondaryFamily", Defend);
+            // DEFEND first, so it stays the default; ORANGE SOUL is picked in the loadout instead of it.
+            AssignFamily(skillLocator.secondary, "KrisSecondaryFamily", Defend, OrangeSoul);
             AssignFamily(skillLocator.utility, "KrisUtilityFamily", Soul);
             // ACT first, so it stays the default; YELLOW SOUL is picked in the loadout instead of it.
             AssignFamily(skillLocator.special, "KrisSpecialFamily", Act, YellowSoul);
@@ -97,6 +102,24 @@ namespace KrisMod.Content
             skill.isCombatSkill = false;
             skill.mustKeyPress = false;
             skill.cancelSprintingOnActivation = true;
+            skill.beginSkillCooldownOnSkillEnd = true;
+            return skill;
+        }
+
+        private static SkillDef BuildOrangeSoul()
+        {
+            // The alternate secondary: charges instead of DEFENDing. On "Body" because it drives
+            // the motor. Hold to wind up, release to dash; the TP is paid on the release. The
+            // cooldown waits for the release, so a long wind-up does not run it down.
+            var skill = Create<TensionSkillDef>("KrisOrangeSoul", Tokens.SecondaryOrangeName, Tokens.SecondaryOrangeDescription,
+                                                KrisAssets.IconOrangeSoul, typeof(OrangeSoulCharge), "Body");
+            skill.requiredTension = KrisTuning.OrangeChargeCost;
+            skill.baseRechargeInterval = KrisTuning.OrangeChargeCooldown;
+            skill.baseMaxStock = 1;
+            skill.interruptPriority = InterruptPriority.PrioritySkill;
+            skill.isCombatSkill = true;
+            skill.mustKeyPress = true;
+            skill.cancelSprintingOnActivation = false;
             skill.beginSkillCooldownOnSkillEnd = true;
             return skill;
         }

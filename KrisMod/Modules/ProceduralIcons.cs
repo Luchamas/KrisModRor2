@@ -30,6 +30,11 @@ namespace KrisMod.Modules
         /// <summary>The yellow SOUL: the heart turned upside down, as the shooting SOUL is drawn.</summary>
         internal static Sprite YellowSoul() => Icon((x, y) => HeartShape(x * 1.35f, -y * 1.35f + 0.1f), KrisAssets.SoulYellow);
 
+        /// <summary>The orange SOUL: an orange heart with a speed streak cut out of it, for the charge.</summary>
+        internal static Sprite OrangeSoul() => Icon((x, y) => HeartShape(x * 1.35f, y * 1.35f + 0.1f) &&
+                                                             !(Mathf.Abs(y - 0.05f) < 0.06f && x < 0.2f),
+                                                     KrisAssets.SoulOrange);
+
         internal static Sprite Tension() => Layered(KrisAssets.TpOrange, TpBar, "TP");
 
         internal static Sprite Act() => Layered(KrisAssets.TpOrange, null, "ACT");

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### New: ORANGE SOUL
+- A new **secondary**, picked in the loadout instead of DEFEND. Your SOUL turns orange, like in the Flowery fight, and you can no longer DEFEND.
+- **Hold** to charge, **release** to dash forward shield-first for **10% TP**, dealing **300%** damage to every enemy in your path.
+- The longer you charge, the further you go: **6m** on a tap, up to **20m** after **1 second** (faster with attack speed).
+- Kris stands their ground while charging. 2 second cooldown, starting on the release.
+
 ## 1.1.0
 
 ### New: YELLOW SOUL
