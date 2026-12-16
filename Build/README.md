@@ -12,7 +12,7 @@ Sword, shield, SOUL and ACT, all running on TP.
 | ![FIGHT](https://raw.githubusercontent.com/Luchamas/KrisModRor2/main/Build/readme-icons/Primary.png) | **FIGHT**<br>*Primary* | Slash with your sword for **250%** damage. Hold to keep swinging. |
 | ![DEFEND](https://raw.githubusercontent.com/Luchamas/KrisModRor2/main/Build/readme-icons/Secondary.png) | **DEFEND**<br>*Secondary* | Hold to raise your shield and take **90%** less damage. Every hit you take behind it grants **5% TP**. You stand your ground: no moving, jumping or attacking. |
 | ![SOUL](https://raw.githubusercontent.com/Luchamas/KrisModRor2/main/Build/readme-icons/Utility.png) | **SOUL**<br>*Utility* | Costs **15% TP**. Hold to aim, release to tear out your SOUL and throw it up to 45m. Once it lands you are pulled straight to it, then catch it with a vertical cut for **400%** damage. |
-| ![ACT](https://raw.githubusercontent.com/Luchamas/KrisModRor2/main/Build/readme-icons/Special.png) | **ACT**<br>*Special* | Stand still and choose one of **four ACTs**, drawn at random each time. Pick one with the number keys **1-4**, or jump to back out. Each one costs **TP**. |
+| ![ACT](https://raw.githubusercontent.com/Luchamas/KrisModRor2/main/Build/readme-icons/Special.png) | **ACT**<br>*Special* | Stand still and choose one of **four ACTs**, drawn at random each time. Move the heart with your **movement keys** and press **Special** again to pick, or jump to back out. Each one costs **TP**. |
 
 ## ACTs
 

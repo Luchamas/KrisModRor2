@@ -41,8 +41,8 @@ namespace KrisMod.Modules
                 "but you cannot swing while the shield is up.\n\n" +
                 "< ! > Throw your SOUL at a wall or an enemy to be pulled straight to it. It costs " +
                 Mathf.RoundToInt(KrisTuning.SoulTensionCost) + "% TP.\n\n" +
-                "< ! > ACT freezes you in place and opens a menu of four ACTs. Pick one with the number " +
-                "keys 1-4, or jump to back out.\n\n</style>");
+                "< ! > ACT freezes you in place and opens a menu of four ACTs. Move the heart with your " +
+                "movement keys and press Special again to pick, or jump to back out.\n\n</style>");
             Add(BodyOutro, "..and so they left, their SOUL still their own.");
             Add(BodyFailure, "..and so they vanished, with no one left to control them.");
             Add(BodyLore,
