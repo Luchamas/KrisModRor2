@@ -18,6 +18,28 @@ print(json.load(open(sys.argv[1], encoding="utf-8"))["version_number"])
 PY
 )"
 
+# The version lives in three places: the manifest (Thunderstore), the csproj (the DLL's file
+# version) and KrisPlugin.Version (BepInEx, and the multiplayer version check). 1.0.1 shipped
+# with the csproj still on 1.0.0, so refuse to package until all three agree.
+CSPROJ_VERSION="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' "$ROOT/KrisMod/KrisMod.csproj")"
+PLUGIN_VERSION="$(sed -n 's:.*const string Version = "\(.*\)";.*:\1:p' "$ROOT/KrisMod/KrisPlugin.cs")"
+if [ "$CSPROJ_VERSION" != "$VERSION" ] || [ "$PLUGIN_VERSION" != "$VERSION" ]; then
+  echo "!! version mismatch: manifest.json $VERSION, KrisMod.csproj $CSPROJ_VERSION, KrisPlugin.cs $PLUGIN_VERSION"
+  exit 1
+fi
+
+# Every release gets a changelog entry, under a "## <version>" heading.
+grep -qx "## $VERSION" "$BUILD/CHANGELOG.md" || {
+  echo "!! Build/CHANGELOG.md has no \"## $VERSION\" entry - write one before packaging"
+  exit 1
+}
+
+# Without it the build quietly leaves out the Risk Of Options menu (see KrisMod.csproj).
+[ -f "$ROOT/libs/optional/RiskOfOptions.dll" ] || {
+  echo "!! libs/optional/RiskOfOptions.dll not found - install Risk Of Options and run Build/sync-libs.sh"
+  exit 1
+}
+
 echo "==> building KrisMod $VERSION"
 dotnet build "$ROOT/KrisMod/KrisMod.csproj" -c Release -p:DeployOnBuild=false --nologo -v q
 
@@ -32,6 +54,8 @@ cp "$BUILD/manifest.json" "$STAGE/"
 cp "$BUILD/icon.png" "$STAGE/"
 # The player-facing page, not the repository README.
 cp "$BUILD/README.md" "$STAGE/"
+# Thunderstore shows a CHANGELOG.md at the package root as the mod page's Changelog tab.
+cp "$BUILD/CHANGELOG.md" "$STAGE/"
 
 # Voice clips and images ship as loose files the plugin reads at startup.
 SOUNDS="$ROOT/KrisMod/Assets/Sounds"

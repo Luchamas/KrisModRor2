@@ -27,6 +27,9 @@ namespace KrisMod.Modules
 
         internal static Sprite Soul() => Icon((x, y) => HeartShape(x * 1.35f, y * 1.35f + 0.1f), KrisAssets.SoulRed);
 
+        /// <summary>The yellow SOUL: the heart turned upside down, as the shooting SOUL is drawn.</summary>
+        internal static Sprite YellowSoul() => Icon((x, y) => HeartShape(x * 1.35f, -y * 1.35f + 0.1f), KrisAssets.SoulYellow);
+
         internal static Sprite Tension() => Layered(KrisAssets.TpOrange, TpBar, "TP");
 
         internal static Sprite Act() => Layered(KrisAssets.TpOrange, null, "ACT");
@@ -37,6 +40,12 @@ namespace KrisMod.Modules
         internal static Sprite Heart(int size, Color color, bool framed)
         {
             return Draw(size, (x, y) => HeartShape(x * 1.1f, y * 1.1f + 0.05f), color, framed ? Background : Color.clear, framed);
+        }
+
+        /// <summary>An upside-down heart on transparency, for the yellow SOUL in the world.</summary>
+        internal static Sprite InvertedHeart(int size, Color color)
+        {
+            return Draw(size, (x, y) => HeartShape(x * 1.1f, -y * 1.1f + 0.05f), color, Color.clear, false);
         }
 
         private static Sprite Icon(Shape shape, Color color) => Draw(Size, shape, color, Background, true);

@@ -10,7 +10,11 @@ namespace KrisMod.Components
 {
     /// <summary>
     /// The ACT menu: the supplied DELTARUNE battle box (Hud/ActBox) above the skill bar, with
-    /// the four ACTs on offer in a two-by-two grid, each with its key and its TP price.
+    /// the four ACTs on offer in a two-by-two grid, each with its TP price, and the red SOUL
+    /// heart as a cursor on the left of the highlighted one.
+    ///
+    /// The heart is moved and the ACT picked by <see cref="SkillStates.KrisActMenu"/>, from the
+    /// body's own inputs (movement and the special); this only draws where it is.
     ///
     /// Opened and closed by <see cref="SkillStates.KrisActMenu"/>, on the authority only. Built
     /// from raw uGUI like the TP bar, so it needs nothing from the model bundle; text uses the
@@ -19,7 +23,7 @@ namespace KrisMod.Components
     /// </summary>
     public class ActMenuHud : MonoBehaviour
     {
-        /// <summary>Wide enough that "[4] PETAL FEATHER" (the longest ACT) and a "100% TP" price fit
+        /// <summary>Wide enough that "PETAL FEATHER" (the longest ACT) and a "100% TP" price fit
         /// side by side at the full name size: the font runs ~14.5 units a glyph at 22.</summary>
         private const float Width = 960f;
         private const float Height = 230f;
@@ -32,6 +36,10 @@ namespace KrisMod.Components
         /// <summary>The text and timer area, kept clear of the box's frame and corner ornaments.</summary>
         private static readonly Vector2 ContentInset = new Vector2(48f, 30f);
         private const float DenyFlash = 0.35f;
+
+        /// <summary>Seconds between re-reading the bindings for the hint, so switching between
+        /// keyboard and controller with the menu open swaps the prompts.</summary>
+        private const float HintRefreshInterval = 0.25f;
 
         /// <summary>Hud/ActHeart is 16px art: drawn 1:1, about the height of a name's capitals.</summary>
         private const float HeartSize = 16f;
@@ -54,6 +62,13 @@ namespace KrisMod.Components
         private GameObject root;
         private Transform content;
         private Image timerBar;
+        private HGTextMeshProUGUI hint;
+        /// <summary>The viewing player's UI event system: their bindings, and whether they are on a controller.</summary>
+        private MPEventSystem eventSystem;
+        private float nextHintRefresh;
+        private RectTransform heart;
+        /// <summary>Where the heart sits beside each option, as an anchor in the content area.</summary>
+        private Vector2[] heartAnchors;
 
         private KrisAct[] options;
         private TensionController tension;
@@ -61,7 +76,6 @@ namespace KrisMod.Components
         private HGTextMeshProUGUI[] costs;
         private float[] deniedUntil;
         private float openedAt;
-        private int latchedKey = -1;
 
         private void Awake()
         {
@@ -88,8 +102,9 @@ namespace KrisMod.Components
             options = offered;
             tension = meter;
             openedAt = Time.time;
-            latchedKey = -1;
+            eventSystem = hud.localUserViewer != null ? hud.localUserViewer.eventSystem : null;
             Build(hud);
+            SetCursor(0);
         }
 
         internal void Hide()
@@ -97,8 +112,11 @@ namespace KrisMod.Components
             if (root != null) Destroy(root);
             root = null;
             content = null;
+            hint = null;
+            eventSystem = null;
+            heart = null;
+            heartAnchors = null;
             options = null;
-            latchedKey = -1;
         }
 
         /// <summary>Flashes an option the player cannot afford.</summary>
@@ -107,22 +125,29 @@ namespace KrisMod.Components
             if (deniedUntil != null && index >= 0 && index < deniedUntil.Length) deniedUntil[index] = Time.time + DenyFlash;
         }
 
-        /// <summary>The number key pressed since the last call, or -1. See KrisActMenu.PickedIndex.</summary>
-        internal int TakeKeyPick()
+        /// <summary>Puts the heart beside option <paramref name="index"/>.</summary>
+        internal void SetCursor(int index)
         {
-            int key = latchedKey;
-            latchedKey = -1;
-            return key;
+            if (heart == null || heartAnchors == null || index < 0 || index >= heartAnchors.Length) return;
+            heart.anchorMin = heart.anchorMax = heartAnchors[index];
         }
 
         private void Update()
         {
             if (root == null || options == null) return;
 
-            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) latchedKey = 0;
-            if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2)) latchedKey = 1;
-            if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3)) latchedKey = 2;
-            if (Input.GetKeyDown(KeyCode.Alpha4) || Input.GetKeyDown(KeyCode.Keypad4)) latchedKey = 3;
+            if (hint != null && Time.unscaledTime >= nextHintRefresh)
+            {
+                nextHintRefresh = Time.unscaledTime + HintRefreshInterval;
+                // A player setting, re-read so turning it off with the menu open hides it at once.
+                bool show = KrisSettings.ShowActHint;
+                if (hint.gameObject.activeSelf != show) hint.gameObject.SetActive(show);
+                if (show)
+                {
+                    string text = HintText();
+                    if (hint.text != text) hint.text = text;
+                }
+            }
 
             for (int i = 0; i < options.Length; i++)
             {
@@ -185,10 +210,13 @@ namespace KrisMod.Components
             // Sizes are for the DELTARUNE font, which runs much wider than the HUD font at the same size.
             Text("Title", "* ACT", new Vector2(0f, 0.8f), new Vector2(0.5f, 1f), 24f, Affordable,
                  TextAlignmentOptions.Left);
-            Text("Hint", "1-4 to pick  ·  Jump to cancel", new Vector2(0.45f, 0.8f), new Vector2(1f, 1f),
-                 16f, TooExpensive, TextAlignmentOptions.Right);
+            hint = Text("Hint", HintText(), new Vector2(0.3f, 0.8f), new Vector2(1f, 1f), 16f, TooExpensive,
+                        TextAlignmentOptions.Right);
+            hint.gameObject.SetActive(KrisSettings.ShowActHint);
+            nextHintRefresh = Time.unscaledTime + HintRefreshInterval;
 
             names = new HGTextMeshProUGUI[options.Length];
+            heartAnchors = new Vector2[options.Length];
             costs = new HGTextMeshProUGUI[options.Length];
             deniedUntil = new float[options.Length];
 
@@ -209,11 +237,11 @@ namespace KrisMod.Components
                 float costStart = (left + columnWidth - CostWidth) / contentWidth;
                 float costEnd = (left + columnWidth) / contentWidth;
 
-                Heart(new Vector2(x0, y0 + 0.06f), new Vector2(heartEnd, y1 - 0.06f),
-                      KrisAssets.SoulRed);
+                // The heart's cell: centred in it at a whole multiple of the art, so every pixel draws the same size.
+                heartAnchors[i] = new Vector2((x0 + heartEnd) * 0.5f, (y0 + y1) * 0.5f);
 
                 KrisAct act = options[i];
-                names[i] = Text("Name" + i, "[" + (i + 1) + "] " + Language.GetString(act.NameToken),
+                names[i] = Text("Name" + i, Language.GetString(act.NameToken),
                                 new Vector2(nameStart, y0), new Vector2(costStart, y1), NameSize, Affordable,
                                 TextAlignmentOptions.Left);
                 costs[i] = Text("Cost" + i, Mathf.RoundToInt(act.Cost) + "% TP",
@@ -235,7 +263,64 @@ namespace KrisMod.Components
             timerBar.fillMethod = Image.FillMethod.Horizontal;
             timerBar.fillAmount = 1f;
             timerBar.raycastTarget = false;
+
+            // Last, so it draws over the text.
+            heart = Heart(KrisAssets.SoulRed);
         }
+
+        /// <summary>
+        /// "[move] choose  ·  [special] pick  ·  [jump] cancel", with the player's own bindings in
+        /// the brackets: their keys on mouse and keyboard, the button art on a controller. These
+        /// are the game's own glyphs (Glyphs.GetGlyphString), the same ones the skill bar uses.
+        /// </summary>
+        private string HintText()
+        {
+            string move, pick, cancel;
+            if (eventSystem != null && eventSystem.currentInputSource == MPEventSystem.InputSource.Gamepad)
+            {
+                // One stick glyph says "move" on a controller.
+                move = Glyph("MoveVertical", Rewired.AxisRange.Full, "Move");
+            }
+            else
+            {
+                // Each direction is a key of its own on a keyboard: W A S D by default.
+                string up = Glyph("MoveVertical", Rewired.AxisRange.Positive, null);
+                string left = Glyph("MoveHorizontal", Rewired.AxisRange.Negative, null);
+                string down = Glyph("MoveVertical", Rewired.AxisRange.Negative, null);
+                string right = Glyph("MoveHorizontal", Rewired.AxisRange.Positive, null);
+                move = up != null && left != null && down != null && right != null
+                    ? up + left + down + right
+                    : "Move";
+            }
+            pick = Glyph("SpecialSkill", Rewired.AxisRange.Full, "Special");
+            cancel = Glyph("Jump", Rewired.AxisRange.Full, "Jump");
+
+            return move + " choose  ·  " + pick + " pick  ·  " + cancel + " cancel";
+        }
+
+        /// <summary>
+        /// The binding of one Rewired action as rich text, or <paramref name="fallback"/> when there
+        /// is no event system to ask or the game has nothing to show for it.
+        /// </summary>
+        private string Glyph(string action, Rewired.AxisRange range, string fallback)
+        {
+            if (eventSystem == null) return fallback;
+            string glyph = null;
+            try
+            {
+                glyph = Glyphs.GetGlyphString(eventSystem, action, range);
+            }
+            catch (System.Exception e)
+            {
+                // A game update renaming an action must not take the menu down with it. Once is
+                // enough: the hint is rebuilt several times a second.
+                if (!warnedAboutGlyphs) Log.Warning("ACT menu: no binding glyph for " + action + ": " + e.Message);
+                warnedAboutGlyphs = true;
+            }
+            return string.IsNullOrEmpty(glyph) ? fallback : glyph;
+        }
+
+        private static bool warnedAboutGlyphs;
 
         private static Sprite white;
 
@@ -283,19 +368,19 @@ namespace KrisMod.Components
             image.raycastTarget = false;
         }
 
-        private void Heart(Vector2 min, Vector2 max, Color color)
+        /// <summary>The cursor. Placed by <see cref="SetCursor"/>.</summary>
+        private RectTransform Heart(Color color)
         {
-            var heart = new GameObject("Heart", typeof(RectTransform), typeof(Image));
-            heart.transform.SetParent(content, false);
-            var rect = heart.GetComponent<RectTransform>();
-            // Centred in its cell at a whole multiple of the art, so every pixel of it draws the same size.
-            rect.anchorMin = rect.anchorMax = (min + max) * 0.5f;
+            var heartObject = new GameObject("Heart", typeof(RectTransform), typeof(Image));
+            heartObject.transform.SetParent(content, false);
+            var rect = heartObject.GetComponent<RectTransform>();
             rect.sizeDelta = new Vector2(HeartSize, HeartSize);
-            var image = heart.GetComponent<Image>();
+            var image = heartObject.GetComponent<Image>();
             image.sprite = KrisAssets.ActHeart;
             image.preserveAspect = true;
             image.color = color;
             image.raycastTarget = false;
+            return rect;
         }
 
         private HGTextMeshProUGUI Text(string name, string text, Vector2 min, Vector2 max, float size, Color color,

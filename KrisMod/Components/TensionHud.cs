@@ -20,8 +20,10 @@ namespace KrisMod.Components
     /// </summary>
     public class TensionHud : MonoBehaviour
     {
-        // Height and left margin are configurable: the bar shares the left edge with the chat
-        // and the pickup log, and how much room those need depends on resolution and taste.
+        // Height, left margin and vertical offset are player settings (KrisSettings): the bar
+        // shares the left edge with the chat and the pickup log, and how much room those need
+        // depends on resolution and taste. They are re-read every frame, so a change made in the
+        // settings menu moves the bar at once.
 
         // Layout inside the artwork, in normalised bar coordinates.
         //
@@ -57,6 +59,9 @@ namespace KrisMod.Components
 
         private GameObject root;
         private Image frameImage;
+        private RectTransform rootRect;
+        /// <summary>The artwork's width over its height, so the bar keeps its shape at any height.</summary>
+        private float frameAspect = 1f;
         private Image fillImage;
         private Image numberImage;
         private Image percentImage;
@@ -96,6 +101,7 @@ namespace KrisMod.Components
                 if (root == null) return;
             }
 
+            ApplyLayout();
             Refresh();
         }
 
@@ -147,21 +153,34 @@ namespace KrisMod.Components
 
             Transform parent = hud.mainContainer != null ? hud.mainContainer.transform : hud.transform;
 
-            float barHeight = Mathf.Max(1f, KrisTuning.TpBarHeight);
-            float width = barHeight * (frame.rect.width / frame.rect.height);
-
             root = new GameObject("KrisTensionBar", typeof(RectTransform));
             root.transform.SetParent(parent, false);
 
-            var rootRect = root.GetComponent<RectTransform>();
+            rootRect = root.GetComponent<RectTransform>();
             rootRect.anchorMin = new Vector2(0f, 0.5f);
             rootRect.anchorMax = new Vector2(0f, 0.5f);
             rootRect.pivot = new Vector2(0f, 0.5f);
-            rootRect.anchoredPosition = new Vector2(KrisTuning.TpBarLeftMargin, 0f);
-            rootRect.sizeDelta = new Vector2(width, barHeight);
+            frameAspect = frame.rect.width / frame.rect.height;
+            ApplyLayout();
 
             BuildFromArtwork(frame);
             BuildValueLabel();
+        }
+
+        /// <summary>
+        /// Sizes and places the bar from the player's settings. Everything inside it is anchored
+        /// in fractions of the bar, so this is all a change of size or place needs.
+        /// </summary>
+        private void ApplyLayout()
+        {
+            if (rootRect == null) return;
+
+            float barHeight = Mathf.Max(1f, KrisSettings.TpBarHeight);
+            var size = new Vector2(barHeight * frameAspect, barHeight);
+            var position = new Vector2(KrisSettings.TpBarLeftMargin, KrisSettings.TpBarVerticalOffset);
+
+            if (rootRect.sizeDelta != size) rootRect.sizeDelta = size;
+            if (rootRect.anchoredPosition != position) rootRect.anchoredPosition = position;
         }
 
         private void BuildFromArtwork(Sprite frame)

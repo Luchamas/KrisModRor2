@@ -20,6 +20,7 @@ namespace KrisMod.Content
         internal static SkillDef Defend;
         internal static SkillDef Soul;
         internal static SkillDef Act;
+        internal static SkillDef YellowSoul;
 
         internal static void RegisterEntityStates()
         {
@@ -28,9 +29,12 @@ namespace KrisMod.Content
             ContentAddition.AddEntityState<KrisDefend>(out added);
             ContentAddition.AddEntityState<SoulAim>(out added);
             ContentAddition.AddEntityState<SoulPull>(out added);
-            ContentAddition.AddEntityState<SoulSlash>(out added);            ContentAddition.AddEntityState<KrisActMenu>(out added);
+            ContentAddition.AddEntityState<SoulSlash>(out added);
+            ContentAddition.AddEntityState<KrisActMenu>(out added);
             ContentAddition.AddEntityState<ActWeaponLock>(out added);
             ContentAddition.AddEntityState<KrisSpawnState>(out added);
+            ContentAddition.AddEntityState<YellowSoulCharge>(out added);
+            ContentAddition.AddEntityState<YellowSoulFire>(out added);
             KrisActs.RegisterStates();
         }
 
@@ -49,11 +53,13 @@ namespace KrisMod.Content
             Defend = BuildSecondary();
             Soul = BuildUtility();
             Act = BuildSpecial();
+            YellowSoul = BuildYellowSoul();
 
             AssignFamily(skillLocator.primary, "KrisPrimaryFamily", Fight);
             AssignFamily(skillLocator.secondary, "KrisSecondaryFamily", Defend);
             AssignFamily(skillLocator.utility, "KrisUtilityFamily", Soul);
-            AssignFamily(skillLocator.special, "KrisSpecialFamily", Act);
+            // ACT first, so it stays the default; YELLOW SOUL is picked in the loadout instead of it.
+            AssignFamily(skillLocator.special, "KrisSpecialFamily", Act, YellowSoul);
         }
 
         private static void BuildPassive(SkillLocator skillLocator)
@@ -123,6 +129,24 @@ namespace KrisMod.Content
             skill.mustKeyPress = true;
             skill.cancelSprintingOnActivation = true;
             skill.beginSkillCooldownOnSkillEnd = true;
+            return skill;
+        }
+
+        private static SkillDef BuildYellowSoul()
+        {
+            // The alternate special: shoots instead of ACTing. On "Weapon" so Kris walks while
+            // charging. A press per shot; the short cooldown starts on the press, so a charge
+            // longer than it is never held up by it.
+            var skill = Create<TensionSkillDef>("KrisYellowSoul", Tokens.SpecialYellowName, Tokens.SpecialYellowDescription,
+                                                KrisAssets.IconYellowSoul, typeof(YellowSoulCharge), "Weapon");
+            skill.requiredTension = KrisTuning.YellowShotCost;
+            skill.baseRechargeInterval = KrisTuning.YellowShotCooldown;
+            skill.baseMaxStock = 1;
+            skill.interruptPriority = InterruptPriority.Skill;
+            skill.isCombatSkill = true;
+            skill.mustKeyPress = true;
+            skill.cancelSprintingOnActivation = true;
+            skill.beginSkillCooldownOnSkillEnd = false;
             return skill;
         }
 

@@ -37,8 +37,11 @@ namespace KrisMod.Components
         private float absorbTime;
         private float absorbAge;
 
-        /// <summary>Builds a SOUL at <paramref name="position"/>. <paramref name="alpha"/> below 1 draws a ghost.</summary>
-        internal static SoulVisual Create(Vector3 position, float alpha = 1f, float scale = 1f)
+        /// <summary>
+        /// Builds a SOUL at <paramref name="position"/>. <paramref name="alpha"/> below 1 draws a
+        /// ghost; <paramref name="sprite"/> swaps the red heart for another (the yellow SOUL).
+        /// </summary>
+        internal static SoulVisual Create(Vector3 position, float alpha = 1f, float scale = 1f, Sprite sprite = null)
         {
             var root = new GameObject("KrisSoul");
             root.transform.position = position;
@@ -62,7 +65,7 @@ namespace KrisMod.Components
 
             var soul = root.AddComponent<SoulVisual>();
             soul.image = imageObject.GetComponent<Image>();
-            soul.image.sprite = KrisAssets.SoulHeart;
+            soul.image.sprite = sprite != null ? sprite : KrisAssets.SoulHeart;
             soul.image.raycastTarget = false;
             soul.image.color = new Color(1f, 1f, 1f, alpha);
             return soul;

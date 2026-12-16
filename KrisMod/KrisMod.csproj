@@ -5,7 +5,7 @@
     <AssemblyName>KrisMod</AssemblyName>
     <RootNamespace>KrisMod</RootNamespace>
     <LangVersion>latest</LangVersion>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>portable</DebugType>
     <!-- The game assemblies are full-framework; silence the noise they generate. -->
@@ -31,6 +31,18 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="$(MSBuildThisFileDirectory)..\libs\r2api\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Optional: Risk Of Options puts the client settings in the game's settings menu. Built in
+       when libs/optional holds its DLL (Build/sync-libs.sh copies it if you have the mod installed);
+       Build/package.sh refuses to package a release without it. -->
+  <PropertyGroup Condition="Exists('$(MSBuildThisFileDirectory)..\libs\optional\RiskOfOptions.dll')">
+    <DefineConstants>$(DefineConstants);RISKOFOPTIONS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)..\libs\optional\RiskOfOptions.dll')">
+    <Reference Include="$(MSBuildThisFileDirectory)..\libs\optional\RiskOfOptions.dll">
       <Private>false</Private>
     </Reference>
   </ItemGroup>

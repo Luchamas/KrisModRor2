@@ -30,6 +30,9 @@ namespace KrisMod.Modules
         internal const string SpecialName = Prefix + "SPECIAL_NAME";
         internal const string SpecialDescription = Prefix + "SPECIAL_DESCRIPTION";
 
+        internal const string SpecialYellowName = Prefix + "SPECIAL_YELLOW_NAME";
+        internal const string SpecialYellowDescription = Prefix + "SPECIAL_YELLOW_DESCRIPTION";
+
         internal static void Init()
         {
             Add(BodyName, "Kris");
@@ -41,8 +44,9 @@ namespace KrisMod.Modules
                 "but you cannot swing while the shield is up.\n\n" +
                 "< ! > Throw your SOUL at a wall or an enemy to be pulled straight to it. It costs " +
                 Mathf.RoundToInt(KrisTuning.SoulTensionCost) + "% TP.\n\n" +
-                "< ! > ACT freezes you in place and opens a menu of four ACTs. Pick one with the number " +
-                "keys 1-4, or jump to back out.\n\n</style>");
+                "< ! > ACT freezes you in place and opens a menu of four ACTs. Move the heart with your " +
+                "movement keys and press Special again to pick, or jump to back out.\n\n" +
+                "< ! > Take YELLOW SOUL instead of ACT to shoot: tap to fire, hold to charge a piercing BIG SHOT.\n\n</style>");
             Add(BodyOutro, "..and so they left, their SOUL still their own.");
             Add(BodyFailure, "..and so they vanished, with no one left to control them.");
             Add(BodyLore,
@@ -80,6 +84,15 @@ namespace KrisMod.Modules
             Add(SpecialDescription,
                 "Stand still and choose one of <style=cIsUtility>four ACTs</style>. Each one costs " +
                 "<style=cIsUtility>TP</style> and grants a buff or unleashes an attack.");
+
+            Add(SpecialYellowName, "YELLOW SOUL");
+            Add(SpecialYellowDescription,
+                "Your SOUL turns yellow: you can no longer ACT. Fire shots from your hand for " +
+                "<style=cIsDamage>" + Percent(KrisTuning.YellowShotDamage) + " damage</style>, each costing " +
+                "<style=cIsUtility>" + Mathf.RoundToInt(KrisTuning.YellowShotCost) + "% TP</style>. " +
+                "Hold to charge a <style=cIsDamage>BIG SHOT</style> that <style=cIsDamage>pierces</style> for " +
+                "<style=cIsDamage>" + Percent(KrisTuning.BigShotDamage) + " damage</style>, costing " +
+                "<style=cIsUtility>" + Mathf.RoundToInt(KrisTuning.BigShotCost) + "% TP</style>.");
 
             Content.KrisActs.AddTokens();
         }

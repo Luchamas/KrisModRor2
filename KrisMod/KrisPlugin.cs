@@ -15,6 +15,8 @@ namespace KrisMod
     [BepInDependency("com.bepis.r2api.recalculatestats", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("com.bepis.r2api.networking", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.bepis.r2api.skills", BepInDependency.DependencyFlags.SoftDependency)]
+    // Optional: puts Kris's client settings in the game's settings menu (Modules/RiskOfOptionsCompat).
+    [BepInDependency(RiskOfOptionsCompat.Guid, BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(Guid, ModName, Version)]
     public class KrisPlugin : BaseUnityPlugin
@@ -22,7 +24,7 @@ namespace KrisMod
         public const string Author = "deltarune";
         public const string ModName = "KrisMod";
         public const string Guid = "com." + Author + "." + ModName;
-        public const string Version = "1.0.1";
+        public const string Version = "1.1.0";
 
         public static KrisPlugin Instance { get; private set; }
 
@@ -32,6 +34,9 @@ namespace KrisMod
 
             Log.Init(Logger);
             Log.Info("Kris is waking up.");
+
+            // Before anything that reads them: sounds and the HUD look the settings up as they go.
+            KrisSettings.Init(Config);
 
             // Order matters: icons come from Assets, buffs use those icons, skills reference both,
             // and the body wires the finished skills onto the prefab.
@@ -43,6 +48,8 @@ namespace KrisMod
             KrisBody.Init();
             KrisDiagnostics.Init();
             Components.KrisMenuSounds.Spawn();
+            // After KrisAssets, for the icon.
+            RiskOfOptionsCompat.TryRegister();
 
             Log.Info("Kris is ready. It's what they call \"you.\"");
         }
