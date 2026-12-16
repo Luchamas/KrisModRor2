@@ -46,6 +46,11 @@ namespace KrisMod.Modules
         internal const string ActDeny = "Special/Deny";
         /// <summary>The ACT menu's heart moving to another option. Silent until a clip is put in the folder.</summary>
         internal const string ActMove = "Special/Move";
+        /// <summary>The YELLOW SOUL's small shot. This and the two below are silent until clips are put in their folders.</summary>
+        internal const string YellowShot = "Special/Yellow/Shot";
+        /// <summary>The YELLOW SOUL's charge filling up: played once, when the BIG SHOT is ready.</summary>
+        internal const string YellowCharged = "Special/Yellow/Charged";
+        internal const string BigShot = "Special/Yellow/BigShot";
         internal const string ActBasic = "Special/Basic";
         internal const string XSlash = "Special/XSlash";
         internal const string Pirouette = "Special/Pirouette";

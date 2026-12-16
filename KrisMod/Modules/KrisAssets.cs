@@ -25,6 +25,8 @@ namespace KrisMod.Modules
         internal static readonly Color ShieldPink = new Color(0.95f, 0.36f, 0.62f);
         internal static readonly Color SoulRed = new Color(1f, 0.05f, 0.05f);
         internal static readonly Color TpOrange = new Color(1f, 0.63f, 0.25f);
+        /// <summary>The yellow SOUL of the Spamton NEO fight, and its shots.</summary>
+        internal static readonly Color SoulYellow = new Color(1f, 0.92f, 0.1f);
 
         /// <summary>The TP bar fill, rgb(255, 160, 64).</summary>
         internal static readonly Color32 TpFillColor = new Color32(255, 160, 64, 255);
@@ -72,12 +74,15 @@ namespace KrisMod.Modules
         internal static Sprite IconDefend;
         internal static Sprite IconSoul;
         internal static Sprite IconAct;
+        internal static Sprite IconYellowSoul;
 
         /// <summary>The PETAL FEATHER buff (Icons/PetalFeather). Falls back to the ACT icon.</summary>
         internal static Sprite IconPetalFeather;
 
         /// <summary>The SOUL heart, used for the thrown SOUL.</summary>
         internal static Sprite SoulHeart;
+        /// <summary>The SOUL in shooting mode: yellow, and upside down, the way a yellow SOUL is drawn.</summary>
+        internal static Sprite YellowHeart;
 
         /// <summary>The ACT menu's hearts (Hud/ActHeart): 16px pixel art, white so the menu can
         /// tint it. Falls back to <see cref="SoulHeart"/>.</summary>
@@ -240,6 +245,7 @@ namespace KrisMod.Modules
             IconDefend = FileOr("Secondary", () => ProceduralIcons.Shield());
             IconSoul = FileOr("Utility", () => ProceduralIcons.Soul());
             IconAct = FileOr("Special", () => ProceduralIcons.Act());
+            IconYellowSoul = FileOr("SpecialYellowSoul", () => ProceduralIcons.YellowSoul());
             IconPetalFeather = FromFile("PetalFeather");
             if (IconPetalFeather != null)
             {
@@ -251,6 +257,7 @@ namespace KrisMod.Modules
                 IconPetalFeather = IconAct;
             }
             SoulHeart = ProceduralIcons.Heart(64, SoulRed, false);
+            YellowHeart = ProceduralIcons.InvertedHeart(64, SoulYellow);
             ActHeart = FromFile("ActHeart");
             if (ActHeart != null)
             {
