@@ -28,6 +28,12 @@ if [ "$CSPROJ_VERSION" != "$VERSION" ] || [ "$PLUGIN_VERSION" != "$VERSION" ]; t
   exit 1
 fi
 
+# Every release gets a changelog entry, under a "## <version>" heading.
+grep -qx "## $VERSION" "$BUILD/CHANGELOG.md" || {
+  echo "!! Build/CHANGELOG.md has no \"## $VERSION\" entry - write one before packaging"
+  exit 1
+}
+
 # Without it the build quietly leaves out the Risk Of Options menu (see KrisMod.csproj).
 [ -f "$ROOT/libs/optional/RiskOfOptions.dll" ] || {
   echo "!! libs/optional/RiskOfOptions.dll not found - install Risk Of Options and run Build/sync-libs.sh"
@@ -48,6 +54,8 @@ cp "$BUILD/manifest.json" "$STAGE/"
 cp "$BUILD/icon.png" "$STAGE/"
 # The player-facing page, not the repository README.
 cp "$BUILD/README.md" "$STAGE/"
+# Thunderstore shows a CHANGELOG.md at the package root as the mod page's Changelog tab.
+cp "$BUILD/CHANGELOG.md" "$STAGE/"
 
 # Voice clips and images ship as loose files the plugin reads at startup.
 SOUNDS="$ROOT/KrisMod/Assets/Sounds"
