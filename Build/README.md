@@ -30,6 +30,20 @@ Sword, shield, SOUL and ACT, all running on TP.
 | **UNLEASH** | 80% | Your SOUL blazes for **500%** damage, stunning enemies within 30m for 6 seconds. Flying enemies are slammed to the ground and rooted for 15 seconds. |
 | **PROCEED** | 100% | The nearest enemy in front of you dies. *Rarely offered.* |
 
+## Settings
+
+A few things are yours to set, and only change your own game, never how Kris plays:
+
+| Setting | Default | |
+| --- | :---: | --- |
+| **Sound Volume** | 50% | Kris's voice and sounds, on top of the game's volume sliders. |
+| **TP Bar: Left Margin** | 60 | How far the TP bar sits from the left edge of the screen. |
+| **TP Bar: Vertical Offset** | 0 | Moves the TP bar up or down, if it overlaps the chat. |
+| **TP Bar: Height** | 338 | How tall the TP bar is drawn. |
+| **ACT Menu: Show Controls Hint** | On | The line in the ACT menu showing your keys or buttons. |
+
+Change them in-game under **Settings > Mod Options** with [Risk Of Options](https://thunderstore.io/package/Rune580/Risk_Of_Options/) installed, or in r2modman's config editor.
+
 Check out my other mod: the [Flowery Character Mod](https://thunderstore.io/c/riskofrain2/p/TeamLuchamas/FloweryMod/)!
 
 ## Credits

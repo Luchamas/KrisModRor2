@@ -28,6 +28,12 @@ if [ "$CSPROJ_VERSION" != "$VERSION" ] || [ "$PLUGIN_VERSION" != "$VERSION" ]; t
   exit 1
 fi
 
+# Without it the build quietly leaves out the Risk Of Options menu (see KrisMod.csproj).
+[ -f "$ROOT/libs/optional/RiskOfOptions.dll" ] || {
+  echo "!! libs/optional/RiskOfOptions.dll not found - install Risk Of Options and run Build/sync-libs.sh"
+  exit 1
+}
+
 echo "==> building KrisMod $VERSION"
 dotnet build "$ROOT/KrisMod/KrisMod.csproj" -c Release -p:DeployOnBuild=false --nologo -v q
 

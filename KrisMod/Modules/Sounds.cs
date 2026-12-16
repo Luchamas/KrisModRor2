@@ -479,7 +479,7 @@ namespace KrisMod.Modules
         private static float Volume()
         {
             if (MutedByFocus()) return 0f;
-            return Mathf.Clamp01(KrisTuning.SoundVolume) *
+            return KrisSettings.SoundVolume *
                    GameSlider("volume_master") * GameSlider("volume_sfx");
         }
 

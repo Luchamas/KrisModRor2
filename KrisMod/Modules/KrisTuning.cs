@@ -1,8 +1,10 @@
 namespace KrisMod.Modules
 {
     /// <summary>
-    /// Every balance and presentation number in one place. These are fixed: the mod writes no
-    /// config file, so every player gets the same Kris.
+    /// Every balance and presentation number in one place. These are fixed, so every player gets
+    /// the same Kris. The few things each player may set for themselves - volume and where the
+    /// HUD sits on their screen - are in <see cref="KrisSettings"/> instead, and change nothing
+    /// about how Kris plays.
     ///
     /// Not here, on purpose: anything that belongs to the model or the asset bundle (model scale,
     /// hitbox placement solved against the rig, clip lengths). Those are constants next to the
@@ -20,13 +22,6 @@ namespace KrisMod.Modules
         /// positioned against Loader's skeleton, so items sit wrong on Kris.
         /// </summary>
         internal const bool ShowItemDisplays = false;
-        /// <summary>Volume of Kris's sound clips, 0 to 1.</summary>
-        internal const float SoundVolume = 0.5f;
-
-        /// <summary>Distance from the left edge of the screen to the TP bar, in HUD units.</summary>
-        internal const float TpBarLeftMargin = 60f;
-        /// <summary>On-screen height of the TP bar in HUD units; the width follows the artwork.</summary>
-        internal const float TpBarHeight = 338f;
 
         // Stats
         /// <summary>Health at level 1. Each level adds 30% of this.</summary>
