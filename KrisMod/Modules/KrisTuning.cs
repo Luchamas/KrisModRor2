@@ -74,5 +74,22 @@ namespace KrisMod.Modules
         internal const float ActMenuTimeout = 6f;
         /// <summary>Percent chance that PROCEED is one of the four ACTs offered each time the menu opens.</summary>
         internal const float ProceedChance = 5f;
+
+        // Special (alternate): YELLOW SOUL - the shooting SOUL of the Spamton NEO fight
+        /// <summary>Percent of a full TP bar each small shot costs.</summary>
+        internal const float YellowShotCost = 2f;
+        /// <summary>Damage of a small shot, as a multiple of base damage.</summary>
+        internal const float YellowShotDamage = 1f;
+        /// <summary>Seconds between shots, before attack speed.</summary>
+        internal const float YellowShotCooldown = 0.25f;
+        /// <summary>How far a shot reaches, in meters.</summary>
+        internal const float YellowShotRange = 80f;
+        /// <summary>Percent of a full TP bar the BIG SHOT costs, on top of nothing: a charged shot does not also pay for a small one.</summary>
+        internal const float BigShotCost = 20f;
+        /// <summary>Damage of the BIG SHOT, as a multiple of base damage. It pierces every enemy in its path.</summary>
+        internal const float BigShotDamage = 7f;
+        /// <summary>Seconds R must be held to charge the BIG SHOT, before attack speed.</summary>
+        internal const float BigShotChargeTime = 1f;
+        internal const float BigShotRange = 120f;
     }
 }
